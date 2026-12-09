@@ -1,18 +1,44 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { TripsProvider } from '@/context/trips-context';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useTheme } from '@/hooks/use-theme';
 
-SplashScreen.preventAutoHideAsync();
+export default function RootLayout() {
+  const scheme = useColorScheme();
+  const theme = useTheme();
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
+    <ThemeProvider
+      value={{
+        ...base,
+        colors: {
+          ...base.colors,
+          primary: theme.primary,
+          background: theme.background,
+          card: theme.background,
+          text: theme.text,
+          border: theme.border,
+        },
+      }}>
+      <TripsProvider>
+        <StatusBar style="auto" />
+        <Stack
+          screenOptions={{
+            headerShadowVisible: false,
+            headerTintColor: theme.primary,
+            headerTitleStyle: { color: theme.text },
+            headerStyle: { backgroundColor: theme.background },
+            headerBackButtonDisplayMode: 'minimal',
+            contentStyle: { backgroundColor: theme.background },
+          }}>
+          <Stack.Screen name="index" options={{ title: 'Trailbot', headerLargeTitleEnabled: true }} />
+          <Stack.Screen name="trip/[id]" options={{ title: 'Trip' }} />
+          <Stack.Screen name="new-trip" options={{ title: 'New Trip', presentation: 'modal' }} />
+        </Stack>
+      </TripsProvider>
     </ThemeProvider>
   );
 }
