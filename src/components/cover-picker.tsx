@@ -12,7 +12,7 @@ type CoverPickerProps = {
 export function CoverPicker({ value, onChange }: CoverPickerProps) {
   const theme = useTheme();
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.md - Spacing.xs }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.smd }}>
       {COVER_KEYS.map((key) => {
         const selected = key === value;
         return (

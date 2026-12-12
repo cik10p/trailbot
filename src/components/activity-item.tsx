@@ -31,8 +31,8 @@ export function ActivityItem({ activity, onToggle, onDelete }: ActivityItemProps
           flex: 1,
           flexDirection: 'row',
           alignItems: 'center',
-          gap: Spacing.md - Spacing.xs,
-          paddingVertical: Spacing.md - Spacing.xs,
+          gap: Spacing.smd,
+          paddingVertical: Spacing.smd,
           opacity: pressed ? 0.7 : 1,
         })}>
         <View

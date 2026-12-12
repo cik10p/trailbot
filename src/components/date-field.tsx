@@ -36,8 +36,11 @@ export function DateField({ label, value, onChange, minimumDate }: DateFieldProp
         backgroundColor: theme.surface,
         borderRadius: Radius.md,
         borderCurve: 'continuous',
+        // Same border as TextField so form rows look like one family.
+        borderWidth: 1.5,
+        borderColor: theme.border,
       }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.md - Spacing.xs }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.smd }}>
         <Icon name="calendar" size={18} color={theme.primary} />
         <ThemedText variant="bodyStrong">{label}</ThemedText>
       </View>
@@ -60,7 +63,7 @@ export function DateField({ label, value, onChange, minimumDate }: DateFieldProp
             style={({ pressed }) => ({
               backgroundColor: theme.primarySoft,
               borderRadius: Radius.sm,
-              paddingHorizontal: Spacing.md - Spacing.xs,
+              paddingHorizontal: Spacing.smd,
               paddingVertical: Spacing.sm,
               opacity: pressed ? 0.7 : 1,
             })}>

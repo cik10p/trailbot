@@ -1,25 +1,45 @@
-import { TextInput, View, type TextInputProps } from 'react-native';
+import { useState, type Ref } from 'react';
+import { TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing, Type } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type TextFieldProps = TextInputProps & {
-  label: string;
+  /** Visible label above the input. Also used as the accessibility label. */
+  label?: string;
   error?: string;
+  ref?: Ref<TextInputInstance>;
 };
 
-export function TextField({ label, error, style, ...props }: TextFieldProps) {
+/** Shared input: label, focus ring, error text. Used by every form in the app. */
+export function TextField({ label, error, style, ref, onFocus, onBlur, ...props }: TextFieldProps) {
   const theme = useTheme();
+  const [focused, setFocused] = useState(false);
+
+  const borderColor = error ? theme.danger : focused ? theme.primary : theme.border;
+
   return (
     <View style={{ gap: Spacing.sm }}>
-      <ThemedText variant="caption" color="textSecondary">
-        {label}
-      </ThemedText>
+      {label ? (
+        <ThemedText variant="caption" color="textSecondary">
+          {label}
+        </ThemedText>
+      ) : null}
       <TextInput
-        accessibilityLabel={label}
+        ref={ref}
+        accessibilityLabel={label ?? props.placeholder}
         placeholderTextColor={theme.textTertiary}
         selectionColor={theme.primary}
+        cursorColor={theme.primary}
+        onFocus={(e) => {
+          setFocused(true);
+          onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          onBlur?.(e);
+        }}
         style={[
           Type.body,
           {
@@ -28,7 +48,7 @@ export function TextField({ label, error, style, ...props }: TextFieldProps) {
             borderRadius: Radius.md,
             borderCurve: 'continuous',
             borderWidth: 1.5,
-            borderColor: error ? theme.danger : theme.border,
+            borderColor,
             paddingHorizontal: Spacing.md,
             minHeight: 52,
           },
@@ -37,7 +57,7 @@ export function TextField({ label, error, style, ...props }: TextFieldProps) {
         {...props}
       />
       {error ? (
-        <ThemedText variant="subhead" color="danger" selectable>
+        <ThemedText variant="subhead" color="danger" selectable accessibilityLiveRegion="polite">
           {error}
         </ThemedText>
       ) : null}

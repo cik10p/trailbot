@@ -93,14 +93,23 @@ export const Fonts = Platform.select({
 export const Spacing = {
   xs: 4,
   sm: 8,
+  smd: 12,
   md: 16,
+  mdl: 20,
   lg: 24,
   xl: 32,
   xxl: 48,
 } as const;
 
 /** Horizontal padding shared by every screen. */
-export const ScreenPadding = Spacing.md + Spacing.xs; // 20
+export const ScreenPadding = Spacing.mdl;
+
+/** Translucent whites used on top of cover gradients. */
+export const CoverOverlay = {
+  glow: 'rgba(255, 255, 255, 0.14)',
+  chip: 'rgba(255, 255, 255, 0.22)',
+  track: 'rgba(255, 255, 255, 0.28)',
+} as const;
 
 export const Radius = {
   sm: 10,

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -12,32 +13,57 @@ type EmptyStateProps = {
   message: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** Extra content under the message, e.g. suggestion chips. */
+  children?: ReactNode;
+  /** Smaller layout for use inside a card or list. */
+  compact?: boolean;
 };
 
-export function EmptyState({ icon, title, message, actionLabel, onAction }: EmptyStateProps) {
+export function EmptyState({ icon, title, message, actionLabel, onAction, children, compact }: EmptyStateProps) {
   const theme = useTheme();
+  const badge = compact ? 48 : 72;
+
   return (
-    <View style={{ alignItems: 'center', gap: Spacing.sm, paddingVertical: Spacing.xl, paddingHorizontal: Spacing.lg }}>
+    <View
+      style={{
+        alignItems: 'center',
+        gap: Spacing.sm,
+        paddingVertical: compact ? Spacing.lg : Spacing.xxl,
+        paddingHorizontal: Spacing.lg,
+      }}>
+      {/* Soft halo around the icon */}
       <View
         style={{
-          width: 64,
-          height: 64,
+          width: badge + Spacing.lg,
+          height: badge + Spacing.lg,
           borderRadius: Radius.full,
           backgroundColor: theme.primarySoft,
           alignItems: 'center',
           justifyContent: 'center',
           marginBottom: Spacing.sm,
+          opacity: 0.6,
         }}>
-        <Icon name={icon} size={28} color={theme.primary} />
+        <View
+          style={{
+            width: badge,
+            height: badge,
+            borderRadius: Radius.full,
+            backgroundColor: theme.primarySoft,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+          <Icon name={icon} size={compact ? 22 : 30} color={theme.primary} />
+        </View>
       </View>
-      <ThemedText variant="heading" style={{ textAlign: 'center' }}>
+      <ThemedText variant={compact ? 'bodyStrong' : 'title'} style={{ textAlign: 'center' }}>
         {title}
       </ThemedText>
-      <ThemedText variant="body" color="textSecondary" style={{ textAlign: 'center' }}>
+      <ThemedText variant="body" color="textSecondary" style={{ textAlign: 'center', maxWidth: 320 }}>
         {message}
       </ThemedText>
+      {children}
       {actionLabel && onAction ? (
-        <Button title={actionLabel} onPress={onAction} icon="plus" style={{ marginTop: Spacing.md }} />
+        <Button title={actionLabel} onPress={onAction} icon="plus" style={{ marginTop: Spacing.md, alignSelf: 'stretch' }} />
       ) : null}
     </View>
   );
